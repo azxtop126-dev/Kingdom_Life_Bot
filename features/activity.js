@@ -10,7 +10,29 @@ const sessions = new Map();
 function onMessage(m) {
   if (m.author.bot || !m.guild || !isStaff(m.member)) return;
   const e = entry(m.author.id);
+  const now = Date.now();
+  if (now - (e.lastMsgAt || 0) < 3000) return;   // حماية بسيطة من السبام: رسالة كل 3 ثواني تنحسب
+  e.lastMsgAt = now;
   e.msgs++;
+
+  // كل 1000 رسالة = نقطة (العد يكمل من اللي عنده، بدون رجعي)
+  e.rewardedMsgs ??= Math.floor((e.msgs - 1) / config.msgsPerPoint);
+  const due = Math.floor(e.msgs / config.msgsPerPoint) - e.rewardedMsgs;
+  if (due > 0) {
+    e.rewardedMsgs += due;
+    const milestone = e.rewardedMsgs * config.msgsPerPoint;
+    require('./points').applyPoints({
+      targetId: m.author.id, byId: m.client.user.id, type: 'give', amount: due,
+      reason: `الوصول إلى ${milestone} رسالة`,
+    });
+    if (config.pointsLogChannelId) {
+      m.guild.channels.fetch(config.pointsLogChannelId).then(ch => ch?.send({
+        embeds: [new EmbedBuilder().setColor(0x57f287).setTitle('💬 نقطة تفاعل')
+          .setDescription(`${m.author} وصل **${milestone}** رسالة وحصل على **${due}** نقطة.`)],
+        allowedMentions: { parse: [] },
+      })).catch(() => {});
+    }
+  }
   if (Date.now() - e.last >= config.textXpCooldownMs) {
     e.textXp += rand(...config.textXpRange);
     e.last = Date.now();

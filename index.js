@@ -6,6 +6,7 @@ const config = require('./config');
 const points = require('./features/points');
 const tickets = require('./features/tickets');
 const activity = require('./features/activity');
+const duty = require('./features/duty');
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.GuildVoiceStates],
@@ -17,6 +18,7 @@ const commands = [
   new SlashCommandBuilder().setName('ticket').setDescription('نظام التيكت')
     .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .addSubcommand(s => s.setName('setup').setDescription('ارسال لوحة التيكت')),
+  ...(process.env.DUTY_TOKEN ? [] : [duty.builder]),
 ].map(c => c.toJSON());
 
 client.once(Events.ClientReady, async c => {
@@ -31,6 +33,7 @@ client.once(Events.ClientReady, async c => {
 
 client.on(Events.InteractionCreate, async i => {
   try {
+    if (await duty.route(i)) return;
     if (i.isChatInputCommand()) {
       if (i.commandName === 'panel') return points.sendPanel(i);
       if (i.commandName === 'ticket') return tickets.setupModal(i);
@@ -53,4 +56,5 @@ process.on('unhandledRejection', e => console.error('unhandledRejection', e));
 // سيرفر صغير (بعض الاستضافات تطلب بورت مفتوح)
 if (process.env.PORT) http.createServer((_, r) => r.end('OK')).listen(process.env.PORT);
 
+duty.startSeparate();
 client.login(config.token);

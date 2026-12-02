@@ -12,6 +12,8 @@ module.exports = {
   ticketLogChannelId: process.env.TICKET_LOG_CHANNEL_ID,
   pointsLogChannelId: process.env.POINTS_LOG_CHANNEL_ID,
   color: 0x5865f2,
+  msgsPerPoint: 1000,                     // كل كم رسالة = نقطة
+  dutyLogChannelId: process.env.DUTY_LOG_CHANNEL_ID,
   voiceXpPerMinute: 5,
   textXpRange: [15, 25],
   textXpCooldownMs: 60_000,
