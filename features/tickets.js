@@ -86,7 +86,7 @@ async function openTicket(i) {
     await ch.send({
       content: `<@&${cfg.roleId}> ${i.user}`, embeds: [embed],
       components: [new ActionRowBuilder().addComponents(
-        btn('tk_claim', 'استلام', ButtonStyle.Success, '🙋'),
+        btn('tk_claim', 'استلام', ButtonStyle.Primary, '🙋'),
         btn('tk_options', 'خيارات اخرى', ButtonStyle.Secondary, '⚙️'))],
       allowedMentions: { roles: [cfg.roleId], users: [i.user.id] },
     });
@@ -97,11 +97,11 @@ async function openTicket(i) {
 // ---------- الاستلام ----------
 const claimMsg = uid => ({
   content: '',
-  embeds: [new EmbedBuilder().setColor(0x57f287)
+  embeds: [new EmbedBuilder().setColor(0x8b5cf6)
     .setDescription(`لقد استلم <@${uid}> التيكت.\nفي حال تريد استلام التيكت او تلغي استلام التيكت اضغط الزر.`)],
   components: [new ActionRowBuilder().addComponents(
-    btn('tk_claim', 'استلام التيكت', ButtonStyle.Success, '🙋'),
-    btn('tk_unclaim', 'الغاء الاستلام', ButtonStyle.Danger, '↩️'))],
+    btn('tk_claim', 'استلام التيكت', ButtonStyle.Primary, '🙋'),
+    btn('tk_unclaim', 'الغاء الاستلام', ButtonStyle.Secondary, '↩️'))],
 });
 
 async function claim(i, t) {
@@ -112,8 +112,8 @@ async function claim(i, t) {
     return i.reply({
       content: `<@${t.claimedBy}> ${i.user} يريد استلام التيكت، هل تريد تسليمه؟`,
       components: [new ActionRowBuilder().addComponents(
-        btn(`tk_hand_yes:${i.user.id}`, 'اي', ButtonStyle.Success, '✅'),
-        btn(`tk_hand_no:${i.user.id}`, 'لا', ButtonStyle.Danger, '❌'))],
+        btn(`tk_hand_yes:${i.user.id}`, 'اي', ButtonStyle.Primary, '✅'),
+        btn(`tk_hand_no:${i.user.id}`, 'لا', ButtonStyle.Secondary, '❌'))],
       allowedMentions: { users: [t.claimedBy] },
     });
   }
@@ -137,9 +137,9 @@ async function unclaim(i, t) {
   const old = t.claimedBy; t.claimedBy = null; save();
   return i.update({
     content: '',
-    embeds: [new EmbedBuilder().setColor(0xfee75c)
+    embeds: [new EmbedBuilder().setColor(0x99aab5)
       .setDescription(`تم إلغاء استلام التيكت من <@${old}>.\nيقدر أي إداري يستلمه الحين.`)],
-    components: [new ActionRowBuilder().addComponents(btn('tk_claim', 'استلام التيكت', ButtonStyle.Success, '🙋'))],
+    components: [new ActionRowBuilder().addComponents(btn('tk_claim', 'استلام التيكت', ButtonStyle.Primary, '🙋'))],
   });
 }
 
@@ -213,7 +213,7 @@ async function sendLog(ch, t, action, byId, extra = '') {
   const logCh = await ch.guild.channels.fetch(config.ticketLogChannelId).catch(() => null);
   if (!logCh) return console.warn('روم لوق التيكت غير صحيح');
   const file = await makeTranscript(ch);
-  const embed = new EmbedBuilder().setColor(action === 'closed' ? 0xfee75c : 0xed4245)
+  const embed = new EmbedBuilder().setColor(action === 'closed' ? 0x99aab5 : 0x99aab5)
     .setTitle(`${action === 'closed' ? '🔒 تم إغلاق' : '🗑️ تم حذف'} التيكت #${pad(t.number)}`)
     .addFields(
       { name: 'العضو', value: `<@${t.userId}>`, inline: true },
@@ -237,11 +237,11 @@ async function closeTicket(i, t) {
   }
   save();
   await ch.send({
-    embeds: [new EmbedBuilder().setColor(0xfee75c)
+    embeds: [new EmbedBuilder().setColor(0x99aab5)
       .setDescription(`🔒 تم اغلاق التيكت بواسطة ${i.user}.\nهل تريد حذف التيكت او فتحه مره اخرى؟${note ? '\n\n' + note : ''}`)],
     components: [new ActionRowBuilder().addComponents(
-      btn('tk_delete', 'حذف التيكت', ButtonStyle.Danger, '🗑️'),
-      btn('tk_reopen', 'فتح التيكت', ButtonStyle.Success, '🔓'))],
+      btn('tk_delete', 'حذف التيكت', ButtonStyle.Secondary, '🗑️'),
+      btn('tk_reopen', 'فتح التيكت', ButtonStyle.Primary, '🔓'))],
     allowedMentions: NOPING,
   });
   await sendLog(ch, t, 'closed', i.user.id, note);

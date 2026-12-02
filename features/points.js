@@ -113,7 +113,7 @@ async function handle(i) {
   const reason = i.fields.getTextInputValue('reason').slice(0, 200);
   const op = applyPoints({ targetId: target.id, byId: i.user.id, type, amount, reason });
 
-  const embed = new EmbedBuilder().setColor(type === 'give' ? 0x57f287 : 0xed4245)
+  const embed = new EmbedBuilder().setColor(type === 'give' ? 0x8b5cf6 : 0x99aab5)
     .setTitle(type === 'give' ? '➕ تم إعطاء نقاط' : '➖ تم سحب نقاط')
     .addFields(
       { name: 'الاداري', value: `${target}`, inline: true },

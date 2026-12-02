@@ -27,7 +27,7 @@ function onMessage(m) {
     });
     if (config.pointsLogChannelId) {
       m.guild.channels.fetch(config.pointsLogChannelId).then(ch => ch?.send({
-        embeds: [new EmbedBuilder().setColor(0x57f287).setTitle('💬 نقطة تفاعل')
+        embeds: [new EmbedBuilder().setColor(0x8b5cf6).setTitle('💬 نقطة تفاعل')
           .setDescription(`${m.author} وصل **${milestone}** رسالة وحصل على **${due}** نقطة.`)],
         allowedMentions: { parse: [] },
       })).catch(() => {});

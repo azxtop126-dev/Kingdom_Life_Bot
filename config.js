@@ -11,7 +11,17 @@ module.exports = {
   staffRoleIds: [HIGH, SUPPORT],          // الرتب اللي يتتبع تفاعلها
   ticketLogChannelId: process.env.TICKET_LOG_CHANNEL_ID,
   pointsLogChannelId: process.env.POINTS_LOG_CHANNEL_ID,
-  color: 0x5865f2,
+  color: 0x8b5cf6,                        // بنفسجي
+  leaveRoleId: '1577808136113229824',     // رتبة الاجازة
+  leaveChannelId: process.env.LEAVE_CHANNEL_ID,
+  maxLeaveDays: 60,
+  maxDutyHours: 12,                       // تسجيل خروج تلقائي لو نسي الاداري
+  warnTimeoutAt: 3,                       // كل 3 تحذيرات = تايم اوت
+  warnTimeoutMs: 60 * 60 * 1000,
+  warnLogChannelId: process.env.WARN_LOG_CHANNEL_ID,
+  welcomeChannelId: process.env.WELCOME_CHANNEL_ID,
+  aiModel: process.env.AI_MODEL || 'claude-sonnet-5-5',
+  aiChannelIds: (process.env.AI_CHANNEL_IDS || '').split(',').map(s => s.trim()).filter(Boolean),
   msgsPerPoint: 1000,                     // كل كم رسالة = نقطة
   dutyLogChannelId: process.env.DUTY_LOG_CHANNEL_ID,
   voiceXpPerMinute: 5,
