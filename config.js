@@ -15,6 +15,11 @@ module.exports = {
   leaveRoleId: '1577808136113229824',     // رتبة الاجازة
   leaveChannelId: process.env.LEAVE_CHANNEL_ID,
   maxLeaveDays: 60,
+  giveawayRoleId: '1568291693894049844',  // رتبة استخدام امر القيف اواي
+  recoveryInviteChannelId: process.env.RECOVERY_INVITE_CHANNEL_ID || '1558060089078980618',
+  restoreMessagesPerChannel: 50,          // كم رسالة ترجع لكل روم عند الاسترجاع
+  backupIntervalMin: 30,
+  autoExport: process.env.AUTO_EXPORT !== 'false',
   maxDutyHours: 12,                       // تسجيل خروج تلقائي لو نسي الاداري
   warnTimeoutAt: 3,                       // كل 3 تحذيرات = تايم اوت
   warnTimeoutMs: 60 * 60 * 1000,
